@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FI App">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>FI App</title>
+<style>
+:root{color-scheme:dark;--bg:#080d0b;--panel:#101a15;--green:#10b981;--muted:#91a399;--line:#24543d;--white:#f4f8f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(22px + env(safe-area-inset-bottom));font-variant-numeric:tabular-nums}
+.app{max-width:520px;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 20px}.brand{font-weight:800;letter-spacing:1.5px;font-size:20px}.plane{color:var(--green);margin-right:8px}.tag{font-size:10px;color:var(--green);border:1px solid var(--green);padding:5px 8px;border-radius:20px;letter-spacing:1px}
+h1{font-size:12px;color:var(--muted);letter-spacing:1.5px;margin:0 0 12px}.aircraft{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.field label{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;margin:0 0 6px}.field input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 12px;color:var(--white);font-size:16px;outline:none}.field input:focus{border-color:var(--green)}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:12px}.timebox{background:var(--panel);border:1.5px solid var(--green);border-radius:13px;min-height:116px;padding:13px 14px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;color:var(--white);cursor:pointer}.timebox:active{background:#14271d}.timebox:disabled{opacity:.48}.code{font-size:19px;color:var(--green);font-weight:800;letter-spacing:1px}.time{font-size:30px;font-weight:700;letter-spacing:1px}.hint{font-size:10px;color:var(--muted);letter-spacing:.5px}
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.total{border:1px solid var(--line);border-radius:12px;padding:13px;background:#0c1510}.total .name{font-size:11px;color:var(--green);font-weight:700;letter-spacing:1px}.total .value{font-size:27px;font-weight:750;margin-top:8px}.total .sub{font-size:10px;color:var(--muted);margin-top:3px}
+.actions{display:flex;gap:10px;margin-top:16px}.btn{border:1px solid var(--green);border-radius:10px;padding:13px 14px;background:transparent;color:var(--white);font-weight:700;font-size:13px;cursor:pointer;flex:1}.btn.primary{background:#075b40}.btn:disabled{opacity:.4}
+.nav{display:flex;gap:8px;margin:22px 0 14px;border-bottom:1px solid #1e3328}.nav button{background:none;border:0;color:var(--muted);padding:10px 12px;font-size:14px;font-weight:700}.nav button.active{color:var(--green);border-bottom:2px solid var(--green)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:12px 0}.section-title strong{font-size:16px}.small{font-size:11px;color:var(--muted)}
+.flight{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:13px;margin:10px 0}.flighthead{display:flex;justify-content:space-between;gap:10px}.flightdate{font-weight:750}.reg{color:var(--green);font-size:13px;font-weight:750}.meta{font-size:12px;color:var(--muted);margin-top:4px}.flightstats{display:flex;gap:22px;margin-top:12px}.flightstats b{display:block;font-size:19px}.flightstats span{font-size:10px;color:var(--muted);letter-spacing:.8px}.flight-actions{display:flex;gap:8px;margin-top:12px}.flight-actions button{background:transparent;border:1px solid #345643;color:var(--white);padding:7px 10px;border-radius:8px;font-size:12px}
+.empty{text-align:center;color:var(--muted);padding:35px 10px;border:1px dashed #345643;border-radius:12px;font-size:13px;line-height:1.6}.totals-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.totals-strip>div{background:var(--panel);border-radius:10px;padding:12px}.totals-strip small{color:var(--muted);display:block;font-size:10px;letter-spacing:.8px}.totals-strip strong{display:block;font-size:23px;margin-top:5px}
+.hidden{display:none!important}.foot{color:#64776c;text-align:center;font-size:10px;margin-top:24px}
+dialog{background:#101a15;color:var(--white);border:1px solid var(--green);border-radius:14px;width:min(92vw,420px);padding:18px}dialog::backdrop{background:#000b}dialog h2{margin:0 0 14px;font-size:18px}dialog label{display:block;color:var(--muted);font-size:11px;margin:10px 0 5px}dialog input{width:100%;background:#080d0b;border:1px solid var(--line);border-radius:8px;padding:11px;color:white;font-size:16px}
+@media(max-width:360px){.time{font-size:26px}.timebox{min-height:108px;padding:11px}}
+</style>
+</head>
+<body><div class="app">
+<header class="top"><div class="brand"><span class="plane">✈</span>FI APP</div><div class="tag">FLIGHT LOG</div></header>
+<section id="recordView">
+<h1>FLIGHT DETAILS</h1>
+<div class="aircraft">
+<div class="field"><label for="reg">AIRCRAFT REG</label><input id="reg" placeholder="e.g. G-ABCD" autocapitalize="characters"></div>
+<div class="field"><label for="type">AIRCRAFT TYPE</label><input id="type" placeholder="e.g. PA-28 / EMB-550"></div>
+</div>
+<h1>OOOI TIME RECORDER · TAP TO CAPTURE</h1>
+<div class="times">
+<button class="timebox" data-key="out"><span class="code">OUT</span><span class="time" id="out">--:--</span><span class="hint">OFF BLOCKS · TAP TO RECORD</span></button>
+<button class="timebox" data-key="off"><span class="code">OFF</span><span class="time" id="off">--:--</span><span class="hint">AIRBORNE · TAP TO RECORD</span></button>
+<button class="timebox" data-key="on"><span class="code">ON</span><span class="time" id="on">--:--</span><span class="hint">TOUCHDOWN · TAP TO RECORD</span></button>
+<button class="timebox" data-key="in"><span class="code">IN</span><span class="time" id="in">--:--</span><span class="hint">ON BLOCKS · TAP TO RECORD</span></button>
+</div>
+<div class="totals">
+<div class="total"><div class="name">AIRBORNE</div><div class="value" id="airborne">--:--</div><div class="sub">OFF → ON</div></div>
+<div class="total"><div class="name">BLOCK</div><div class="value" id="block">--:--</div><div class="sub">OUT → IN</div></div>
+</div>
+<div class="actions"><button class="btn" id="correct">EDIT TIMES</button><button class="btn primary" id="newFlight">NEW FLIGHT / RESET</button></div>
+<div class="small" id="status" style="margin-top:9px;text-align:center">Tap OUT to begin a flight.</div>
+</section>
+<div class="nav"><button class="active" id="tabRecord">RECORDER</button><button id="tabHistory">FLIGHT HISTORY</button></div>
+<section id="historyView" class="hidden">
+<div class="section-title"><strong>Completed flights</strong><span class="small" id="count">0 flights</span></div>
+<div class="totals-strip"><div><small>TOTAL AIRBORNE</small><strong id="sumAir">00:00</strong></div><div><small>TOTAL BLOCK</small><strong id="sumBlock">00:00</strong></div></div>
+<div id="historyList"></div><div class="actions"><button class="btn" id="export">EXPORT CSV</button></div>
+</section>
+<div class="foot">Stored on this device · Works offline after installation</div></div>
+<dialog id="editDialog"><h2>Edit flight times</h2><div class="small">Enter 24-hour times. Leave a field blank if not recorded.</div><div id="editFields"></div><div class="actions"><button class="btn" id="cancelEdit">CANCEL</button><button class="btn primary" id="saveEdit">SAVE TIMES</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id),keys=['out','off','on','in'],labels={out:'OUT',off:'OFF',on:'ON',in:'IN'};
+let current={date:null,reg:'',type:'',times:{out:null,off:null,on:null,in:null}};
+let history=JSON.parse(localStorage.getItem('fiHistory')||'[]');
+function now(){let d=new Date();return {date:[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),time:d.toTimeString().slice(0,5),stamp:d.getTime()}}
+function fmt(ms){if(ms==null||!Number.isFinite(ms)||ms<0)return '--:--';let m=Math.floor(ms/60000);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+function elapsed(a,b){if(!a||!b)return null;let diff=b.stamp-a.stamp;if(diff<0)diff+=86400000;return diff}
+function persist(){localStorage.setItem('fiHistory',JSON.stringify(history))}
+function update(){
+$('reg').value=current.reg;$('type').value=current.type;keys.forEach(k=>$(k).textContent=current.times[k]?.time||'--:--');
+$('airborne').textContent=fmt(elapsed(current.times.off,current.times.on));$('block').textContent=fmt(elapsed(current.times.out,current.times.in));
+let next=keys.find(k=>!current.times[k]);$('status').textContent=next?`Next: tap ${labels[next]} to record.`:'Flight complete. Saved to Flight History.';
+document.querySelectorAll('.timebox').forEach(b=>b.disabled=!!current.times.in&&!current.times[b.dataset.key]);
+}
+function completeFlight(){
+let f={...JSON.parse(JSON.stringify(current)),id:Date.now(),airborne:elapsed(current.times.off,current.times.on),block:elapsed(current.times.out,current.times.in)};
+history.unshift(f);persist();current={date:null,reg:'',type:'',times:{out:null,off:null,on:null,in:null}};
+}
+function capture(k){
+if(current.times[k]&&!confirm(`Replace ${labels[k]} time ${current.times[k].time}?`))return;
+let n=now(),idx=keys.indexOf(k),prev=idx?current.times[keys[idx-1]]:null;
+if(!current.date)current.date=n.date;
+current.reg=$('reg').value.trim().toUpperCase();current.type=$('type').value.trim().toUpperCase();
+let stamp=n.stamp;if(prev&&stamp<prev.stamp)stamp+=86400000;
+current.times[k]={date:current.date,time:n.time,stamp};
+for(let i=idx+1;i<4;i++)current.times[keys[i]]=null;
+if(k==='in'){
+if(!keys.every(x=>current.times[x])){alert('Record OUT, OFF and ON before IN.');current.times.in=null;update();return}
+completeFlight();
+}
+update();
+}
+document.querySelectorAll('.timebox').forEach(b=>b.onclick=()=>capture(b.dataset.key));
+$('reg').oninput=e=>current.reg=e.target.value.toUpperCase();$('type').oninput=e=>current.type=e.target.value.toUpperCase();
+$('newFlight').onclick=()=>{if(keys.some(k=>current.times[k])&&!confirm('Discard the current uncompleted flight and start again?'))return;current={date:null,reg:'',type:'',times:{out:null,off:null,on:null,in:null}};update()};
+$('correct').onclick=()=>{$('editFields').innerHTML=keys.map(k=>`<label>${labels[k]} (24-hour time)</label><input id="edit_${k}" type="time" value="${current.times[k]?.time||''}">`).join('');$('editDialog').showModal()};
+$('cancelEdit').onclick=()=>$('editDialog').close();
+$('saveEdit').onclick=()=>{let base=current.date||now().date,prev=null;keys.forEach(k=>{let t=$('edit_'+k).value;if(!t){current.times[k]=null;return}let [h,m]=t.split(':').map(Number),d=new Date(base+'T00:00:00');d.setHours(h,m,0,0);let stamp=d.getTime();if(prev&&stamp<prev.stamp)stamp+=86400000;current.times[k]={date:base,time:t,stamp};prev=current.times[k]});current.date=base;current.reg=$('reg').value.trim().toUpperCase();current.type=$('type').value.trim().toUpperCase();$('editDialog').close();update()};
+function showHistory(){
+$('recordView').classList.add('hidden');$('historyView').classList.remove('hidden');$('tabRecord').classList.remove('active');$('tabHistory').classList.add('active');
+$('count').textContent=`${history.length} flight${history.length===1?'':'s'}`;
+$('sumAir').textContent=fmt(history.reduce((a,f)=>a+(f.airborne||0),0));$('sumBlock').textContent=fmt(history.reduce((a,f)=>a+(f.block||0),0));
+$('historyList').innerHTML=history.length?history.map((f,i)=>`<article class="flight"><div class="flighthead"><div><div class="flightdate">${new Date(f.date+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</div><div class="meta">${f.type||'Aircraft type not entered'}</div></div><div class="reg">${f.reg||'NO REG'}</div></div><div class="meta">OUT ${f.times.out?.time||'--:--'} · OFF ${f.times.off?.time||'--:--'} · ON ${f.times.on?.time||'--:--'} · IN ${f.times.in?.time||'--:--'}</div><div class="flightstats"><div><span>AIRBORNE</span><b>${fmt(f.airborne)}</b></div><div><span>BLOCK</span><b>${fmt(f.block)}</b></div></div><div class="flight-actions"><button onclick="editFlight(${i})">EDIT</button><button onclick="deleteFlight(${i})">DELETE</button></div></article>`).join(''):'<div class="empty">No completed flights yet.<br>Completed flights will appear here automatically.</div>';
+}
+window.editFlight=i=>{let f=history[i];current=JSON.parse(JSON.stringify(f));history.splice(i,1);persist();$('reg').value=current.reg;$('type').value=current.type;update();$('tabRecord').click()};
+window.deleteFlight=i=>{if(confirm('Delete this saved flight?')){history.splice(i,1);persist();showHistory()}};
+$('tabRecord').onclick=()=>{$('historyView').classList.add('hidden');$('recordView').classList.remove('hidden');$('tabHistory').classList.remove('active');$('tabRecord').classList.add('active');update()};
+$('tabHistory').onclick=showHistory;
+$('export').onclick=()=>{let rows=[['Date','Aircraft Registration','Aircraft Type','OUT','OFF','ON','IN','Airborne','Block']];history.forEach(f=>rows.push([f.date,f.reg,f.type,...keys.map(k=>f.times[k]?.time||''),fmt(f.airborne),fmt(f.block)]));let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='FI-App-flight-history.csv';a.click();URL.revokeObjectURL(a.href)};
+update();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script></body></html>
